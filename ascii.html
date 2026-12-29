@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darby: ASCII</title>
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darby: ASCII</title><link rel="icon" href="icon.png" sizes="32x32"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch-icon.png">
 
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%}
@@ -13,8 +13,12 @@ header{display:flex;justify-content:space-between;align-items:center;padding:cal
 .acts{display:flex}#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+.s,.s:focus-visible,.sws button:focus-visible,#det:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 #inv[aria-pressed=true] svg{transform:rotate(180deg)}#msg{position:absolute;left:28px;bottom:100%}#msg:empty{display:none}body.drag{box-shadow:inset 0 0 0 5px var(--ink)}
 @media(max-width:700px){header{padding:calc(14px + env(safe-area-inset-top)) 20px 0}#logo{width:42px}#stage{padding:12px 20px}.panel{flex-wrap:wrap;padding:0 20px calc(18px + env(safe-area-inset-bottom));gap:4px 0}#det{width:100%}.sws{margin-left:-11px}.sws button{width:38px}.acts{margin-right:-10px}}
+#pass{margin:auto;border:0;padding:26px;background:var(--ink);color:var(--bg);max-width:calc(100vw - 32px)}#pass::backdrop{background:color-mix(in srgb,var(--bg) 82%,transparent)}#pass form{position:relative}
+body.meh{pointer-events:none}body.meh #logo{opacity:.12}#ask[hidden]{display:none}#slots{display:flex;gap:10px}#slots i{width:46px;height:58px;border:2px solid currentColor;display:grid;place-items:center;font:700 30px/1 "Helvetica Neue",Helvetica,Arial,sans-serif}#slots .at{background:var(--bg);color:var(--ink)}
+#code{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:pointer}#pass.no{animation:no .36s steps(6)}@keyframes no{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
+@media(max-width:380px){#slots{gap:7px}#slots i{width:42px;height:54px}}
 </style></head><body>
-<header><a class="s" href="./" aria-label="Back to releases"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M5 0h3v1h-3zM4 1h3v1h-3zM3 2h3v1h-3zM2 3h3v1h-3zM1 4h3v1h-3zM1 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM5 9h3v1h-3z"/></svg></a><img id="logo" src="assets/DARBY_DiskCase_Bl.svg" alt="Darby"></header>
+<header><a class="s" href="./" aria-label="Back to releases"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M5 0h3v1h-3zM4 1h3v1h-3zM3 2h3v1h-3zM2 3h3v1h-3zM1 4h3v1h-3zM1 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM5 9h3v1h-3z"/></svg></a><button class="s" id="ask" hidden aria-label="Enter passcode"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M3 0h4v1h-4zM2 1h6v1h-6zM1 2h3v1h-3zM6 2h3v1h-3zM6 3h3v1h-3zM5 4h3v1h-3zM4 5h3v1h-3zM4 6h2v1h-2zM4 8h2v2h-2z"/></svg></button><img id="logo" src="assets/DARBY_DiskCase_Bl.svg" alt="Darby"></header>
 <main id="stage"><canvas id="out" role="img" aria-label="ASCII art"></canvas></main>
 <section class="panel" aria-label="ASCII controls">
 <input type="range" id="det" min="36" max="170" value="92" aria-label="Detail">
@@ -23,4 +27,5 @@ header{display:flex;justify-content:space-between;align-items:center;padding:cal
 <button class="s" id="inv" aria-pressed="false" aria-label="Invert"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M2 0h6v1h-6zM1 1h2v1h-2zM5 1h4v1h-4zM0 2h2v1h-2zM5 2h5v1h-5zM0 3h1v1h-1zM5 3h5v1h-5zM0 4h1v1h-1zM5 4h5v1h-5zM0 5h1v1h-1zM5 5h5v1h-5zM0 6h1v1h-1zM5 6h5v1h-5zM0 7h2v1h-2zM5 7h5v1h-5zM1 8h2v1h-2zM5 8h4v1h-4zM2 9h6v1h-6z"/></svg></button>
 <button class="s" id="save" aria-label="Save image"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M4 0h2v1h-2zM4 1h2v1h-2zM4 2h2v1h-2zM1 3h2v1h-2zM4 3h2v1h-2zM7 3h2v1h-2zM2 4h6v1h-6zM3 5h4v1h-4zM4 6h2v1h-2zM0 8h10v1h-10zM0 9h10v1h-10z"/></svg></button></div>
 <p id="msg" role="status"></p></section>
+<dialog id="pass" aria-label="Passcode"><form method="dialog"><div id="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Passcode, five numbers"></form></dialog>
 <script type="module" src="js/ascii.js"></script></body></html>
