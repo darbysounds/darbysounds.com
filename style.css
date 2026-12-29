@@ -91,3 +91,7 @@ nav{--b:calc(68px + env(safe-area-inset-bottom))}@media(max-width:700px){nav{--b
 #shelf button{color:var(--on)}#shelf [aria-pressed=true]{background:var(--on);color:var(--ink)}
 @media(hover:hover){.pill:hover,#snd:hover,#dice:hover,#view:hover{background:#ff8329!important;border-color:#ff8329;color:#0b0b0c}}
 @media(max-height:560px) and (min-width:701px){.social{border-radius:0}}
+/* opening page: the buttons float gently, one after another */
+@media(prefers-reduced-motion:no-preference){[data-home]:not(.sheet) nav .pill{animation:float 3.6s ease-in-out infinite}
+nav .pill:nth-child(2){animation-delay:-.5s!important}nav .pill:nth-child(3){animation-delay:-1s!important}nav .pill:nth-child(4){animation-delay:-1.5s!important}nav .pill:nth-child(5){animation-delay:-2s!important}nav .pill:nth-child(6){animation-delay:-2.5s!important}nav .pill:nth-child(7){animation-delay:-3s!important}
+@keyframes float{0%,100%{translate:0 -3px}50%{translate:0 3px}}}
