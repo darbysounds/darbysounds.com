@@ -37,7 +37,7 @@ nav{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom)
 [data-state=open] #details{transition:opacity .3s;opacity:1;visibility:visible;pointer-events:auto}[data-state=open] .now{opacity:0;visibility:hidden}
 dialog{margin:auto;border:0;border-radius:28px;padding:22px 24px 26px;width:min(520px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;color:var(--ink)}dialog::backdrop{background:rgba(255,131,41,.55)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.top .sym{margin-right:-13px}
-dialog iframe{display:block;width:calc(100% + 48px);margin:0 -24px;border:0;background:transparent}[data-page=signup] iframe{height:198px}[data-page=tour] iframe{min-height:360px;margin-top:-20px}@media(max-width:560px){[data-page=signup] iframe{height:240px}}
+dialog iframe{display:block;width:calc(100% + 48px);margin:0 -24px;border:0;background:transparent}[data-page=signup] iframe{height:198px}[data-page=tour] iframe{min-height:360px;margin-top:-20px}@media(max-width:560px){[data-page=signup] iframe{height:256px}}@media(max-width:365px){[data-page=signup] iframe{height:290px}}
 .alt{margin-top:12px;font-size:13px}.alt a{color:var(--mute)}dt{color:var(--mute);font-size:14px}dd{margin:2px 0 14px}dd a{color:inherit;font-weight:700;font-size:clamp(18px,5.4vw,24px);letter-spacing:-.02em;text-decoration:none}dd a:hover{color:#d15a22}
 .flat{display:none}
 .no3d .flat{display:block;width:min(300px,64vw,36vh);aspect-ratio:1;margin-bottom:14px}
@@ -46,61 +46,47 @@ dialog iframe{display:block;width:calc(100% + 48px);margin:0 -24px;border:0;back
  .pill{min-height:44px;padding:0 15px;font-size:14px}nav{gap:7px;bottom:calc(56px + env(safe-area-inset-bottom))}.now{gap:8px;bottom:calc(164px + var(--x,0px) + env(safe-area-inset-bottom))}.row{gap:8px}.row>div{min-width:190px}h2{font-size:28px}
  #details{left:20px;right:20px;top:auto;bottom:calc(168px + var(--x,0px) + env(safe-area-inset-bottom));transform:none}.tall #details{max-height:calc(100dvh - 236px - var(--x));overflow:auto}#details h2{font-size:52px}#d-tracks{font-size:14px;margin-top:10px;line-height:1.4}#d-tracks li{display:inline}#d-tracks li+li::before{content:' / ';opacity:.5}.links{margin-top:14px}}
 @media(max-height:560px) and (min-width:701px){.now{bottom:80px;gap:6px}h2{font-size:22px}}
-
 #d-tracks{list-style:none;padding:0;margin-top:16px;font-size:16px;line-height:1.5}
 body:not(.no3d){--mute:var(--ink);--line:color-mix(in srgb,var(--ink) 14%,transparent);}
-/* wide screens: socials sit in the corner beside the menu. short screens: at the top */
 @media(min-width:1400px) and (min-height:561px){.social{left:auto;right:20px;bottom:calc(27px + env(safe-area-inset-bottom))}.social a{width:44px}nav{bottom:calc(26px + env(safe-area-inset-bottom))}.now{bottom:calc(98px + env(safe-area-inset-bottom))}}
 @media(max-width:700px){.social{bottom:calc(6px + env(safe-area-inset-bottom))}}
 @media(max-height:560px) and (min-width:701px){nav{bottom:20px}#bar{left:auto;right:80px;translate:none;top:14px}#snd{top:14px;right:18px}.social{bottom:auto;top:22px;left:50%;right:auto;translate:-50% 0;background:var(--pill);border-radius:99px}#dice{top:14px;right:auto;left:92px}}
-/* small square windows: details beside the cartridge */
 @media(max-width:700px) and (min-aspect-ratio:17/20){#details{left:50%;right:14px;top:36%;bottom:auto;transform:translateY(-50%)}#details h2{font-size:clamp(26px,6.6vw,40px)}#d-feat{font-size:16px;margin-top:8px}#d-tracks{font-size:12px}.links{margin-top:10px}#details .pill{min-height:38px;padding:0 12px;font-size:13px}}
-/* phone held sideways: tighter details, socials step aside while a song is open */
 @media(max-height:560px) and (min-width:701px){[data-state=open] :is(.social,#bar){display:none}#details{right:84px;top:calc(50% - 34px)}#details h2{font-size:38px}#d-feat{font-size:16px;margin-top:6px}#d-tracks{font-size:12px;margin-top:6px;line-height:1.35}#d-tracks li{display:inline}#d-tracks li+li::before{content:' / ';opacity:.5}.links{margin-top:8px}#details .pill{min-height:38px;padding:0 14px;font-size:13px}}
 #panel-title{text-transform:uppercase}
 body:not(.kbd) :focus{outline:none}
 .social svg{width:22px;height:22px}
-/* the open button lights up with its cartridge, and does a small hop now and then until a song has been opened once */
 @media(hover:hover){#go:hover,.hot #go{background:#ff8329;color:#0b0b0c;scale:1.14}}
 @media(prefers-reduced-motion:no-preference){#go{transition:scale .15s,background .15s}.fresh #go{animation:hop 4s 2s steps(1) infinite}.fresh.hot #go{animation:none}
 @keyframes hop{0%,20%,100%{translate:0 0}4%{translate:0 -4px}8%{translate:0 -6px}12%{translate:0 -2px}16%{translate:0 0}}}
 @media(max-width:700px){nav .pill{padding:0 12px;font-size:13px}}
-/* night: the secret */
 body.night{--ink:#fff;--on:#0b0b0c;--pill:#0b0b0c;background:#0b0b0c}.night header img{filter:invert(1)}.night .social a:hover{color:#ff8329}
 .night dialog{--ink:#0b0b0c;--on:#fff;--mute:#55585f;--pill:#fff;--line:#dcdee3}
-/* phones: keep the menu to two rows, so it never covers the dots */
 @media(max-width:700px){nav{gap:7px 5px;padding:0 10px}nav .pill{padding:0 11px}}
 @media(max-width:365px){nav .pill{padding:0 9px;font-size:12px}}@media(max-width:335px){nav{gap:7px 3px;padding:0 6px}nav .pill{padding:0 7px}}
-@media(min-width:701px) and (max-width:880px){nav{gap:6px}nav .pill{padding:0 13px;font-size:14px}} /* small tablets and sideways phones: one row */
-/* opening page: only the menu and socials, over the drifting colour. It fades away once the 3D shelf is ready */
+@media(min-width:701px) and (max-width:880px){nav{gap:6px}nav .pill{padding:0 13px;font-size:14px}}
 #hue{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}[data-home] #hue,body:not(.has3d,.no3d) #hue{opacity:1}
 [data-home] :is(#bar,#dice,.now,#grid,#details){display:none!important}[data-home] #gl{pointer-events:none}header{z-index:1}header img{cursor:pointer}
-/* on the opening page the menu sits in the middle. Press something and it drops to its usual spot at the bottom; the logo brings it back. --b must match nav's bottom at each size */
 nav{--b:calc(68px + env(safe-area-inset-bottom))}@media(max-width:700px){nav{--b:calc(56px + env(safe-area-inset-bottom))}}@media(min-width:1400px) and (min-height:561px){nav{--b:calc(26px + env(safe-area-inset-bottom))}}@media(max-height:560px) and (min-width:701px){nav{--b:20px}}
 [data-home]:not(.sheet) nav{translate:0 calc(var(--b) + 50% - 50dvh)}
 @media(prefers-reduced-motion:no-preference){nav{transition:translate .6s cubic-bezier(.3,1.25,.45,1)}body:not([data-home]) :is(.now,#bar){animation:in .35s .25s backwards}@keyframes in{from{opacity:0}}}
-/* tour dates: everything lines up with the heading on the left and the close button on the right */
 .shows{list-style:none;padding:0;min-height:120px}.shows li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1.5px solid var(--line)}.shows .plain{grid-template-columns:minmax(0,1fr) auto}.shows div,#details,.now h2,.now p{overflow-wrap:anywhere}.say{padding:18px 0;border-top:1.5px solid var(--line);font-size:15px}
 .shows time{text-align:center;line-height:1}.shows b{display:block;font-size:26px;letter-spacing:-.03em}.shows time span{display:block;margin-top:3px;font-size:12px;font-weight:600;text-transform:uppercase}
 .shows strong{display:block;font-size:17px;line-height:1.2;letter-spacing:-.01em}.shows small{display:block;margin-top:3px;font-size:14px}.shows .pill{min-width:92px;padding:0 14px;font-size:13px}
 .pill.wide{display:flex;width:100%;color:#fff}[data-page=tour] .alt{border-top:1.5px solid var(--line);margin-top:0;padding-top:14px}
-/* buttons: plain black squares (Darby, 30 Dec 2026). White at night. The one you're on is orange */
 .pill,.sym,#shelf,#shelf button,#view,.social a,dialog,#grid span,#grid button{border-radius:0}
 .pill,.pill.dark,#snd,#snd:hover,#dice,#dice:hover,#view,#shelf{background:var(--ink)!important;border-color:var(--ink);color:var(--on)}
 .pill.on,.pill.on.on{background:#ff8329!important;border-color:#ff8329;color:#0b0b0c}
 #shelf button{color:var(--on)}#shelf [aria-pressed=true]{background:var(--on);color:var(--ink)}
 @media(hover:hover){.pill:hover,#snd:hover,#dice:hover,#view:hover{background:#ff8329!important;border-color:#ff8329;color:#0b0b0c}}
 @media(max-height:560px) and (min-width:701px){.social{border-radius:0}}
-/* opening page: the buttons float gently, one after another */
 @media(prefers-reduced-motion:no-preference){[data-home]:not(.sheet) nav .pill{animation:float 3.6s ease-in-out infinite}
 nav .pill:nth-child(2){animation-delay:-.5s!important}nav .pill:nth-child(3){animation-delay:-1s!important}nav .pill:nth-child(4){animation-delay:-1.5s!important}nav .pill:nth-child(5){animation-delay:-2s!important}nav .pill:nth-child(6){animation-delay:-2.5s!important}nav .pill:nth-child(7){animation-delay:-3s!important}
 @keyframes float{0%,100%{translate:0 -3px}50%{translate:0 3px}}}
-/* the disc / USB switch: one white square slides across, stretching on the way */
 #shelf{position:relative}#shelf::before{content:'';position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 8px)/2);background:var(--on)}
 #shelf [aria-pressed=true]{background:none}#shelf button{position:relative}#shelf:has(:last-child[aria-pressed=true])::before{translate:calc(100% + 2px) 0}
 @media(prefers-reduced-motion:no-preference){#shelf::before{transition:translate .26s cubic-bezier(.3,1.25,.5,1);animation:squash .26s}#shelf:has(:last-child[aria-pressed=true])::before{animation-name:squash2}#shelf button{transition:color .15s}
 @keyframes squash{45%{scale:1.22 .74}}@keyframes squash2{45%{scale:1.22 .74}}
-/* song details and tour dates arrive one after another */
 [data-state=open] #details>*,[data-state=open] #details .pill,.shows li{animation:arrive .38s cubic-bezier(.2,.8,.3,1) both}
 #details>:nth-child(2){animation-delay:.06s!important}#details>:nth-child(3){animation-delay:.11s!important}#details>:nth-child(4){animation-delay:.16s!important}#details>:nth-child(n+6){animation-delay:.36s!important}
 #details .pill:nth-child(1){animation-delay:.18s!important}#details .pill:nth-child(2){animation-delay:.24s!important}#details .pill:nth-child(3){animation-delay:.3s!important}
