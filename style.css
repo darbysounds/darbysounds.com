@@ -48,7 +48,7 @@ dialog iframe{display:block;width:calc(100% + 48px);margin:0 -24px;border:0;back
 @media(max-height:560px) and (min-width:701px){.now{bottom:80px;gap:6px}h2{font-size:22px}}
 
 #d-tracks{list-style:none;padding:0;margin-top:16px;font-size:16px;line-height:1.5}
-body:not(.no3d){--mute:var(--ink);--line:color-mix(in srgb,var(--ink) 14%,transparent);}body:not(.no3d) .pill.on{background:var(--ink);border-color:var(--ink);color:var(--on)}
+body:not(.no3d){--mute:var(--ink);--line:color-mix(in srgb,var(--ink) 14%,transparent);}
 /* wide screens: socials sit in the corner beside the menu. short screens: at the top */
 @media(min-width:1400px) and (min-height:561px){.social{left:auto;right:20px;bottom:calc(27px + env(safe-area-inset-bottom))}.social a{width:44px}nav{bottom:calc(26px + env(safe-area-inset-bottom))}.now{bottom:calc(98px + env(safe-area-inset-bottom))}}
 @media(max-width:700px){.social{bottom:calc(6px + env(safe-area-inset-bottom))}}
@@ -67,9 +67,7 @@ body:not(.kbd) :focus{outline:none}
 @media(max-width:700px){nav .pill{padding:0 12px;font-size:13px}}
 /* night: the secret */
 body.night{--ink:#fff;--on:#0b0b0c;--pill:#0b0b0c;background:#0b0b0c}.night header img{filter:invert(1)}.night .social a:hover{color:#ff8329}
-.night dialog{--ink:#0b0b0c;--mute:#55585f;--pill:#fff;--line:#dcdee3}
-/* the hidden code: one tiny number per tab, in menu order. It opens the ? on the ASCII page */
-.n{font-size:10px;line-height:1;color:var(--mute);opacity:.75}.dots .n{position:absolute;left:calc(100% + 12px);top:50%;translate:0 -50%;pointer-events:none}.alt .n{float:right;margin-top:4px}nav .pill{position:relative}nav .n{position:absolute;right:9px;top:6px;font-size:8px}[data-page=contact] .n{display:block;text-align:right}
+.night dialog{--ink:#0b0b0c;--on:#fff;--mute:#55585f;--pill:#fff;--line:#dcdee3}
 /* phones: keep the menu to two rows, so it never covers the dots */
 @media(max-width:700px){nav{gap:7px 5px;padding:0 10px}nav .pill{padding:0 11px}}
 @media(max-width:365px){nav .pill{padding:0 9px;font-size:12px}}@media(max-width:335px){nav{gap:7px 3px;padding:0 6px}nav .pill{padding:0 7px}}
@@ -86,3 +84,10 @@ nav{--b:calc(68px + env(safe-area-inset-bottom))}@media(max-width:700px){nav{--b
 .shows time{text-align:center;line-height:1}.shows b{display:block;font-size:26px;letter-spacing:-.03em}.shows time span{display:block;margin-top:3px;font-size:12px;font-weight:600;text-transform:uppercase}
 .shows strong{display:block;font-size:17px;line-height:1.2;letter-spacing:-.01em}.shows small{display:block;margin-top:3px;font-size:14px}.shows .pill{min-width:92px;padding:0 14px;font-size:13px}
 .pill.wide{display:flex;width:100%;color:#fff}[data-page=tour] .alt{border-top:1.5px solid var(--line);margin-top:0;padding-top:14px}
+/* buttons: plain black squares (Darby, 30 Dec 2026). White at night. The one you're on is orange */
+.pill,.sym,#shelf,#shelf button,#view,.social a,dialog,#grid span,#grid button{border-radius:0}
+.pill,.pill.dark,#snd,#snd:hover,#dice,#dice:hover,#view,#shelf{background:var(--ink)!important;border-color:var(--ink);color:var(--on)}
+.pill.on,.pill.on.on{background:#ff8329!important;border-color:#ff8329;color:#0b0b0c}
+#shelf button{color:var(--on)}#shelf [aria-pressed=true]{background:var(--on);color:var(--ink)}
+@media(hover:hover){.pill:hover,#snd:hover,#dice:hover,#view:hover{background:#ff8329!important;border-color:#ff8329;color:#0b0b0c}}
+@media(max-height:560px) and (min-width:701px){.social{border-radius:0}}
