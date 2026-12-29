@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darby: ASCII</title><link rel="icon" href="icon.png" sizes="32x32"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch-icon.png">
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darby: ASCII</title><meta name="description" content="Turn a photo into ASCII art. The photo stays on your device."><link rel="icon" href="icon.png" sizes="32x32"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch-icon.png">
 
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%}
@@ -18,7 +18,7 @@ body.meh{pointer-events:none}body.meh #logo{opacity:.12}#ask[hidden]{display:non
 #code{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:pointer}#pass.no{animation:no .36s steps(6)}@keyframes no{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
 @media(max-width:380px){#slots{gap:7px}#slots i{width:42px;height:54px}}
 </style></head><body>
-<header><a class="s" href="./" aria-label="Back to releases"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M5 0h3v1h-3zM4 1h3v1h-3zM3 2h3v1h-3zM2 3h3v1h-3zM1 4h3v1h-3zM1 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM5 9h3v1h-3z"/></svg></a><button class="s" id="ask" hidden aria-label="Enter passcode"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M3 0h4v1h-4zM2 1h6v1h-6zM1 2h3v1h-3zM6 2h3v1h-3zM6 3h3v1h-3zM5 4h3v1h-3zM4 5h3v1h-3zM4 6h2v1h-2zM4 8h2v2h-2z"/></svg></button><img id="logo" src="assets/DARBY_DiskCase_Bl.svg" alt="Darby"></header>
+<header><a class="s" href="./" aria-label="Back"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M5 0h3v1h-3zM4 1h3v1h-3zM3 2h3v1h-3zM2 3h3v1h-3zM1 4h3v1h-3zM1 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM5 9h3v1h-3z"/></svg></a><button class="s" id="ask" hidden aria-label="Enter passcode"><svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M3 0h4v1h-4zM2 1h6v1h-6zM1 2h3v1h-3zM6 2h3v1h-3zM6 3h3v1h-3zM5 4h3v1h-3zM4 5h3v1h-3zM4 6h2v1h-2zM4 8h2v2h-2z"/></svg></button><img id="logo" src="assets/DARBY_DiskCase_Bl.svg" alt="Darby"></header>
 <main id="stage"><canvas id="out" role="img" aria-label="ASCII art"></canvas></main>
 <section class="panel" aria-label="ASCII controls">
 <input type="range" id="det" min="36" max="170" value="92" aria-label="Detail">
