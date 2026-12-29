@@ -95,3 +95,14 @@ nav{--b:calc(68px + env(safe-area-inset-bottom))}@media(max-width:700px){nav{--b
 @media(prefers-reduced-motion:no-preference){[data-home]:not(.sheet) nav .pill{animation:float 3.6s ease-in-out infinite}
 nav .pill:nth-child(2){animation-delay:-.5s!important}nav .pill:nth-child(3){animation-delay:-1s!important}nav .pill:nth-child(4){animation-delay:-1.5s!important}nav .pill:nth-child(5){animation-delay:-2s!important}nav .pill:nth-child(6){animation-delay:-2.5s!important}nav .pill:nth-child(7){animation-delay:-3s!important}
 @keyframes float{0%,100%{translate:0 -3px}50%{translate:0 3px}}}
+/* the disc / USB switch: one white square slides across, stretching on the way */
+#shelf{position:relative}#shelf::before{content:'';position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 8px)/2);background:var(--on)}
+#shelf [aria-pressed=true]{background:none}#shelf button{position:relative}#shelf:has(:last-child[aria-pressed=true])::before{translate:calc(100% + 2px) 0}
+@media(prefers-reduced-motion:no-preference){#shelf::before{transition:translate .26s cubic-bezier(.3,1.25,.5,1);animation:squash .26s}#shelf:has(:last-child[aria-pressed=true])::before{animation-name:squash2}#shelf button{transition:color .15s}
+@keyframes squash{45%{scale:1.22 .74}}@keyframes squash2{45%{scale:1.22 .74}}
+/* song details and tour dates arrive one after another */
+[data-state=open] #details>*,[data-state=open] #details .pill,.shows li{animation:arrive .38s cubic-bezier(.2,.8,.3,1) both}
+#details>:nth-child(2){animation-delay:.06s!important}#details>:nth-child(3){animation-delay:.11s!important}#details>:nth-child(4){animation-delay:.16s!important}#details>:nth-child(n+6){animation-delay:.36s!important}
+#details .pill:nth-child(1){animation-delay:.18s!important}#details .pill:nth-child(2){animation-delay:.24s!important}#details .pill:nth-child(3){animation-delay:.3s!important}
+.shows li:nth-child(2){animation-delay:.05s}.shows li:nth-child(3){animation-delay:.1s}.shows li:nth-child(4){animation-delay:.15s}.shows li:nth-child(5){animation-delay:.2s}.shows li:nth-child(n+6){animation-delay:.25s}
+@keyframes arrive{from{opacity:0;translate:0 14px}}}
