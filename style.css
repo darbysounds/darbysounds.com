@@ -92,3 +92,5 @@ nav .pill:nth-child(2){animation-delay:-.5s!important}nav .pill:nth-child(3){ani
 #details .pill:nth-child(1){animation-delay:.18s!important}#details .pill:nth-child(2){animation-delay:.24s!important}#details .pill:nth-child(3){animation-delay:.3s!important}
 .shows li:nth-child(2){animation-delay:.05s}.shows li:nth-child(3){animation-delay:.1s}.shows li:nth-child(4){animation-delay:.15s}.shows li:nth-child(5){animation-delay:.2s}.shows li:nth-child(n+6){animation-delay:.25s}
 @keyframes arrive{from{opacity:0;translate:0 14px}}}
+.row{width:min(600px,calc(100vw - 20px));display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:end;gap:4px}.row>div{min-width:0}.row .sym{width:56px;height:56px}
+[data-page=signup]{position:relative}[data-page=signup] .say{position:absolute;right:0;bottom:0;padding:0;border:0;font-size:13px}
